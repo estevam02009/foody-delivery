@@ -8,9 +8,9 @@ export default function WelcomeScreen({ navigation }: any) {
             <Text style={styles.logo}>Foody</Text>
             <Text style={styles.subtitle}>Bem-vindo(a) ao seu delivery</Text>
             <Pressable style={styles.btn}>
-                <Text style={styles.btnText}>Acessar</Text>
+                <Text style={styles.btnTxt}>Acessar</Text>
             </Pressable>
-            <Pressable style={styles.btn}>
+            <Pressable style={styles.link}>
                 <Text>Administrador</Text>
             </Pressable>
         </View>
@@ -42,8 +42,11 @@ const styles = StyleSheet.create({
         borderRadius: 8,
         backgroundColor: colors.primary,
     },
-    buttonText: {
-        color: colors.white,
-        fontWeight: "bold",
+    btnTxt: {
+        color: '#fff',
+        fontWeight: "700",
     },
+    link: {
+        marginTop: 8,
+    }
 });
