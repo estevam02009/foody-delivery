@@ -1,30 +1,52 @@
-import React from "react";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import React from 'react';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import WelcomeScreen from '../screens/WelcomeScreen';
+import LoginScreen from '../screens/LoginScreen';
+import RegisterScreen from '../screens/RegisterScreen';
+import HomeScreen from '../screens/HomeScreen';
+import CheckoutScreen from '../screens/CheckoutScreen';
+import SuccessScreen from '../screens/SuccessScreen';
+import OrdersScreen from '../screens/OrdersScreen';
+import OrderDetailsScreen from '../screens/OrcerDetailsScreen';
+import SettingsScreen from '../screens/SettingsScreen';
+import AdminLoginScreen from '../screens/AdminLoginScreen';
+import AdminHomeScreen from '../screens/AdminHomeScreen';
+import AdminEditItemScreen from '../screens/AdminEditItemScreen';
 
-import WelcomeScreen from "../screens/WelcomeScreen";
-// import HomeScreen from "../screens/HomeScreen";
-// import OrdersScreen from "../screens/OrderScreen";
-// import SettingsScreen from "../screens/SettingsScreen";
 
 const Stack = createNativeStackNavigator();
-const Tab = createBottomTabNavigator();
+const Tabs = createBottomTabNavigator();
 
 
-// function MainTabs() {
-//     return (
-//         <Tab.Navigator screenOptions={{ headerShown: false }}>
-//             <Tab.Screen name="Home" component={HomeScreen} options={{ tabBarLabel: 'Início' }} />
-//             <Tab.Screen name='Order' component={OrdersScreen} options={{ tabBarLabel: 'Pedidos' }} />
-//             <Tab.Screen name="Settings" component={SettingsScreen} options={{ tabBarLabel: 'Configurações' }} />
-//         </Tab.Navigator>
-//     );
-// }
+function MainTabs() {
+    return (
+        <Tabs.Navigator screenOptions={{ headerShown: false }}>
+            <Tabs.Screen name="Home" component={HomeScreen} options={{ title: 'Início' }} />
+            <Tabs.Screen name="Orders" component={OrdersScreen} options={{ title: 'Pedidos' }} />
+            <Tabs.Screen name="Settings" component={SettingsScreen} options={{ title: 'Configurações' }} />
+        </Tabs.Navigator>
+    );
+}
+
 
 export default function RootNavigator() {
     return (
-        <Stack.Navigator screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="Welcome" component={WelcomeScreen} />
+        <Stack.Navigator>
+            <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ headerShown: false }} />
+            <Stack.Screen name="Login" component={LoginScreen} options={{ title: 'Identificação' }} />
+            <Stack.Screen name="Register" component={RegisterScreen} options={{ title: 'Criar conta' }} />
+
+
+            <Stack.Screen name="Main" component={MainTabs} options={{ headerShown: false }} />
+            <Stack.Screen name="Checkout" component={CheckoutScreen} options={{ title: 'Finalizar Pedido' }} />
+            <Stack.Screen name="Success" component={SuccessScreen} options={{ headerShown: false }} />
+            <Stack.Screen name="OrderDetails" component={OrderDetailsScreen} options={{ title: 'Detalhes do Pedido' }} />
+
+
+            <Stack.Screen name="AdminLogin" component={AdminLoginScreen} options={{ title: 'Admin' }} />
+            <Stack.Screen name="AdminHome" component={AdminHomeScreen} options={{ title: 'Admin' }} />
+            <Stack.Screen name="AdminEditItem" component={AdminEditItemScreen} options={{ title: 'Editar Produto' }} />
         </Stack.Navigator>
     );
 }
